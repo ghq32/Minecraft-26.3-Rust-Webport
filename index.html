@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft 26.3 Rust Webport</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body > canvas { display: block; width: 100vw !important; height: 100vh !important; outline: none; }
+  #status {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: #000; color: #fff; font: 13px/1.5 "Lucida Console", Monaco, monospace; text-align: center;
+    padding: 24px; pointer-events: none; white-space: pre-line;
+  }
+  #status:empty { display: none; }
+  .folder-box { background: #000; padding: 24px; pointer-events: auto; }
+  .folder-info { margin-bottom: 12px; }
+  .folder-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .folder-box button {
+    background: #1a1a1a; color: #fff; border: none; border-radius: 0;
+    padding: 8px 14px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .folder-box button:hover { background: #262626; }
+</style>
+</head>
+<body>
+<div id="status">Starting…</div>
+<script type="module">
+// main.js by its content hash (build.json): a cache that kept an older one
+// would pair it with this build's game.
+const files = await fetch("build.json", { cache: "no-store" }).then((r) => r.json()).catch(() => ({}));
+// main.js reads the same hashes instead of asking for build.json again.
+globalThis.horizonBuild = files;
+await import(files["main.js"] ? `./main.js?v=${files["main.js"]}` : "./main.js");
+</script>
+</body>
+</html>
