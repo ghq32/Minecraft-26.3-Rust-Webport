@@ -1,3 +1,5 @@
+All credits to Aunavvi and Eric Larpman.
+
 Extract the files. Open a terminal in the extracted folder.
 
 Run the game:
